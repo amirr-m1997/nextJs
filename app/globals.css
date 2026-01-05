@@ -1,0 +1,127 @@
+
+:root {
+  --bg: 246 247 243;
+  --card: 255 255 255;
+  --text: 17 24 39;
+  --muted: 107 114 128;
+  --border: 229 231 235;
+}
+
+.dark {
+  --bg: 15 23 42;
+  --card: 2 6 23;
+  --text: 229 231 235;
+  --muted: 156 163 175;
+  --border: 30 41 59;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+}
+/* Category Layout */
+.roz-category {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.roz-sidebar {
+  order: 2;
+}
+
+.roz-gridWrap {
+  order: 1;
+}
+
+.roz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 900px) {
+  .roz-category {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+  .roz-sidebar {
+    order: 1;
+    position: sticky;
+    top: 140px; /* زیر هدر */
+  }
+  .roz-gridWrap {
+    order: 2;
+  }
+  .roz-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* Product page */
+@media (min-width: 900px) {
+  .roz-product {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Checkout */
+.roz-checkout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .roz-checkout {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
+/* Home: Benefits */
+@media (min-width: 900px) {
+  .roz-benefits {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+/* Footer */
+.roz-footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .roz-footer {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 18px;
+  }
+}
+
+.roz-link {
+  color: rgb(var(--muted));
+  text-decoration: none;
+  font-size: 13px;
+}
+.roz-link:hover {
+  color: rgb(var(--text));
+}
+
+.roz-chip {
+  text-decoration: none;
+  color: rgb(var(--muted));
+  border: 1px solid rgb(var(--border));
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.roz-badge {
+  border: 1px solid rgb(var(--border));
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: rgb(var(--muted));
+}
